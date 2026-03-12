@@ -8,15 +8,18 @@
 
 body{
 margin:0;
-font-family: 'Segoe UI', sans-serif;
-text-align:center;
-background: linear-gradient(135deg,#ff758c,#ff7eb3);
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#ff6a88,#ff99ac);
 color:white;
+text-align:center;
 overflow-x:hidden;
+cursor:crosshair;
 }
 
 .container{
 padding:40px 20px;
+max-width:900px;
+margin:auto;
 }
 
 h1{
@@ -42,45 +45,62 @@ transition:0.3s;
 }
 
 button:hover{
-transform:scale(1.05);
+transform:scale(1.08);
 }
 
 .hidden{
 display:none;
 }
 
-img{
-margin-top:30px;
-width:250px;
-border-radius:20px;
-box-shadow:0 10px 30px rgba(0,0,0,0.3);
-}
-
 .timer{
 font-size:22px;
-margin-top:25px;
+margin-top:20px;
 }
 
-.message{
+.letter{
 margin-top:30px;
-max-width:600px;
-margin-left:auto;
-margin-right:auto;
 font-size:20px;
 line-height:1.6;
+min-height:150px;
+}
+
+.gallery{
+margin-top:40px;
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+}
+
+.gallery img{
+width:220px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
 }
 
 .heart{
 position:fixed;
 bottom:-10px;
 font-size:20px;
-animation:float 5s linear infinite;
+animation:float 6s linear infinite;
 opacity:0.8;
 }
 
 @keyframes float{
 0%{transform:translateY(0);}
-100%{transform:translateY(-100vh);}
+100%{transform:translateY(-110vh);}
+}
+
+.sparkle{
+position:fixed;
+font-size:14px;
+pointer-events:none;
+animation:fade 0.8s linear forwards;
+}
+
+@keyframes fade{
+0%{opacity:1;}
+100%{opacity:0; transform:scale(2);}
 }
 
 </style>
@@ -93,41 +113,42 @@ opacity:0.8;
 <h1>Kunal ❤️ Divya</h1>
 <h2>Happy 1st Anniversary</h2>
 
-<p>One year of love, laughter, and unforgettable memories.</p>
+<p>365 days of love… and forever to go.</p>
 
-<button onclick="reveal()">Open Your Surprise 💌</button>
+<button onclick="startSurprise()">Open Your Surprise 💌</button>
 
-<div id="surprise" class="hidden">
+<div id="main" class="hidden">
 
 <div class="timer" id="timer"></div>
 
-<img src="photo.jpg" alt="Kunal and Divya">
+<div class="letter" id="letter"></div>
 
-<div class="message">
-Divya,<br><br>
-
-This past year with you has been the most beautiful chapter of my life.  
-Every smile, every laugh, every moment with you means the world to me.
-
-I’m so grateful for you and everything we share.  
-And this is just the beginning of our story.
-
-Happy 1st Anniversary ❤️
-
-<br><br>
-Forever yours,<br>
-<b>Kunal</b>
+<div class="gallery">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
 </div>
 
 </div>
 
 </div>
+
+<audio id="music" loop>
+<source src="videoplayback.m4a" type="audio/mpeg">
+</audio>
 
 <script>
 
-function reveal(){
-document.getElementById("surprise").classList.remove("hidden");
+function startSurprise(){
+
+document.getElementById("main").classList.remove("hidden");
+
+document.getElementById("music").play();
+
 createHearts();
+
+typeLetter();
+
 }
 
 function createHearts(){
@@ -135,14 +156,18 @@ function createHearts(){
 setInterval(()=>{
 
 let heart=document.createElement("div");
+
 heart.className="heart";
+
 heart.innerHTML="❤️";
+
 heart.style.left=Math.random()*100+"vw";
-heart.style.fontSize=(Math.random()*20+15)+"px";
+
+heart.style.fontSize=(Math.random()*25+15)+"px";
 
 document.body.appendChild(heart);
 
-setTimeout(()=>heart.remove(),5000);
+setTimeout(()=>heart.remove(),6000);
 
 },300);
 
@@ -150,22 +175,75 @@ setTimeout(()=>heart.remove(),5000);
 
 function updateTimer(){
 
-let start=new Date("2025-03-12T00:00:00");
+let start=new Date("2025-03-13T00:00:00");
+
 let now=new Date();
 
 let diff=now-start;
 
 let days=Math.floor(diff/(1000*60*60*24));
+
 let hours=Math.floor(diff/(1000*60*60))%24;
+
 let minutes=Math.floor(diff/(1000*60))%60;
+
 let seconds=Math.floor(diff/1000)%60;
 
 document.getElementById("timer").innerHTML=
-"Together for: ❤️ " + days+" days "+hours+" hours "+minutes+" minutes "+seconds+" seconds";
+"❤️ Together for: "+days+" days "+hours+" hours "+minutes+" minutes "+seconds+" seconds";
 
 }
 
 setInterval(updateTimer,1000);
+
+let text=`Divya,
+
+This past year with you has been the most beautiful chapter of my life.
+
+You make my world brighter, my days happier, and my heart fuller than I ever thought possible.
+
+Every memory with you is something I treasure deeply.
+
+And the best part is… our story is just getting started.
+
+Happy 1st Anniversary ❤️
+
+Forever yours,
+Kunal`;
+
+let i=0;
+
+function typeLetter(){
+
+if(i<text.length){
+
+document.getElementById("letter").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(typeLetter,40);
+
+}
+
+}
+
+document.addEventListener("mousemove",e=>{
+
+let sparkle=document.createElement("div");
+
+sparkle.className="sparkle";
+
+sparkle.innerHTML="✨";
+
+sparkle.style.left=e.clientX+"px";
+
+sparkle.style.top=e.clientY+"px";
+
+document.body.appendChild(sparkle);
+
+setTimeout(()=>sparkle.remove(),800);
+
+});
 
 </script>
 
